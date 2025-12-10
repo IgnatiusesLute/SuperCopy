@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>SuperCopy</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 10px;
+            font-size: 13px;
+            min-width: 230px;
+        }
+
+        h3 {
+            margin: 0 0 8px;
+            font-size: 15px;
+        }
+
+        .mode-group {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #555;
+            margin-top: 6px;
+        }
+
+        code {
+            background: #eee;
+            padding: 1px 3px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h3>SuperCopy Modes</h3>
+
+    <div class="mode-group">
+        <label>
+            <input type="radio" name="mode" value="combine" />
+            <span>MultiCopy (keep buffer)</span>
+        </label>
+        <label>
+            <input type="radio" name="mode" value="combine_clear" />
+            <span>MultiCopy (clear after paste)</span>
+        </label>
+        <label>
+            <input type="radio" name="mode" value="stack" />
+            <span>Stack (last copied, first pasted)</span>
+        </label>
+        <label>
+            <input type="radio" name="mode" value="queue" />
+            <span>Queue (first copied, first pasted)</span>
+        </label>
+    </div>
+
+    <div class="hint">
+        <div><code>Ctrl+Shift+C</code> → capture selection</div>
+        <div><code>Ctrl+Shift+V</code> → paste from SuperCopy (mode-dependent)</div>
+        <div><code>Ctrl+Shift+X</code> → clear buffer & stack</div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
